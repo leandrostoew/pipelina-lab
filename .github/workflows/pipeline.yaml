@@ -1,0 +1,37 @@
+name: "Estrutura de diretorios e Arquivos"
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  NODE_VERSION: '18'
+
+jobs:
+  demonstrando-estrutura:
+    name: "Demonstra Estrutura Básica"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do Codigo
+        uses: actions/checkout@v4
+
+      - name: Mostrar estrutura .github/workflows
+        run: |
+          echo "== ESTRUTURA DE DIRETORIOS E ARQUIVOS .github/workflows =="
+          ls -la .github/workflows
+          echo "----------------------------------------"
+          echo "Total de workflows: $(find .github/workflows -maxdepth 1 -type f | wc -l)"
+
+      - name: Elementos obrigatórios do workflows
+        run: |
+          echo "== Elementos obrigatórios =="
+          echo "name, on, jobs"
+
+      - name: Variaveis e Contextos
+        run: |
+          echo "== Variaveis e Contextos =="
+          echo "NODE_VERSION=${{ env.NODE_VERSION }}"
+          echo "Runner: ${{ runner.os }}"
+          cat .github/workflows/pipeline.yaml
